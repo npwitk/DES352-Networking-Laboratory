@@ -1,0 +1,167 @@
+{
+    "options" : {
+        "version" : "2"
+    },
+    "gui"     : {
+        "canvases" : {
+            "c0" : {
+                "name" : "Canvas0"
+            }
+        },
+        "nodes"    : {
+            "n0" : {
+                "label"       : "R1",
+                "canvas"      : "c0",
+                "iconcoords"  : "504 456",
+                "labelcoords" : "504 481"
+            },
+            "n1" : {
+                "label"       : "A",
+                "canvas"      : "c0",
+                "iconcoords"  : "192 240",
+                "labelcoords" : "192 271"
+            },
+            "n2" : {
+                "label"       : "C",
+                "canvas"      : "c0",
+                "iconcoords"  : "816 192",
+                "labelcoords" : "816 223"
+            },
+            "n3" : {
+                "label"       : "B",
+                "canvas"      : "c0",
+                "iconcoords"  : "504 144",
+                "labelcoords" : "504 175"
+            }
+        },
+        "links"    : {
+            "l0" : {
+                "peers" : "n1 n0"
+            },
+            "l1" : {
+                "peers" : "n2 n0"
+            },
+            "l2" : {
+                "peers" : "n0 n3"
+            }
+        }
+    },
+    "nodes"   : {
+        "n0" : {
+            "type"                : "router",
+            "name"                : "R1",
+            "model"               : "frr",
+            "router_config"       : "rip 1 ripng 1 ospf 0 ospf6 0 bgp 0 ldp 0",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l0",
+                    "ipv4_addrs" : ["211.60.36.18/28"],
+                    "ipv6_addrs" : ["fc00::1/64"],
+                    "mac"        : "42:00:aa:00:00:01"
+                },
+                "ifc2" : {
+                    "type"       : "phys",
+                    "name"       : "eth1",
+                    "link"       : "l1",
+                    "ipv4_addrs" : ["68.66.11.82/29"],
+                    "ipv6_addrs" : ["fc00:1::1/64"],
+                    "mac"        : "42:00:aa:00:00:03"
+                },
+                "ifc3" : {
+                    "type"       : "phys",
+                    "name"       : "eth2",
+                    "link"       : "l2",
+                    "ipv4_addrs" : ["16.18.11.66/29"],
+                    "ipv6_addrs" : ["fc00:2::1/64"],
+                    "mac"        : "42:00:aa:00:00:04"
+                }
+            }
+        },
+        "n1" : {
+            "type"                : "pc",
+            "name"                : "A",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l0",
+                    "ipv4_addrs" : ["211.60.36.17/28"],
+                    "ipv6_addrs" : ["fc00::20/64"],
+                    "mac"        : "42:00:aa:00:00:00"
+                }
+            }
+        },
+        "n2" : {
+            "type"                : "pc",
+            "name"                : "C",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l1",
+                    "ipv4_addrs" : ["68.66.11.81/29"],
+                    "ipv6_addrs" : ["fc00:1::20/64"],
+                    "mac"        : "42:00:aa:00:00:02"
+                }
+            }
+        },
+        "n3" : {
+            "type"                : "pc",
+            "name"                : "B",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l2",
+                    "ipv4_addrs" : ["16.18.11.65/29"],
+                    "ipv6_addrs" : ["fc00:2::20/64"],
+                    "mac"        : "42:00:aa:00:00:05"
+                }
+            }
+        }
+    },
+    "links"   : {
+        "l0" : {
+            "peers"        : "n1 n0",
+            "peers_ifaces" : "ifc1 ifc1"
+        },
+        "l1" : {
+            "peers"        : "n2 n0",
+            "peers_ifaces" : "ifc1 ifc2"
+        },
+        "l2" : {
+            "peers"        : "n0 n3",
+            "peers_ifaces" : "ifc3 ifc1"
+        }
+    }
+}
